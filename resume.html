@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jinesh Patil — QA Automation Engineer & Power BI Specialist</title>
+  <meta name="description" content="Senior QA Automation Engineer and Power BI Data Analytics Specialist. PL-300 Certified. Playwright, Python, Azure, DAX, CI/CD. Open to SDET, Data Analyst, Analytics Engineer roles.">
+  <meta name="keywords" content="QA Automation Engineer, Playwright, Python, Power BI, DAX, Azure, SDET, Selenium, Cypress, CI/CD, GitHub Actions, PL-300, Data Analyst">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <style>
+    :root {
+      --bg: #050a14;
+      --bg2: #080f1e;
+      --surface: rgba(10,20,40,0.7);
+      --surface2: rgba(15,28,55,0.5);
+      --border: rgba(0,200,255,0.12);
+      --border-hover: rgba(0,200,255,0.35);
+      --cyan: #00d4ff;
+      --cyan2: #00f5c8;
+      --violet: #7c5af6;
+      --rose: #ff3d7a;
+      --amber: #ffb300;
+      --emerald: #00e887;
+      --blue: #2563eb;
+      --text: #e2efff;
+      --text2: rgba(200,225,255,0.6);
+      --text3: rgba(140,180,220,0.4);
+      --glow-sm: 0 0 12px rgba(0,212,255,0.35);
+      --glow-md: 0 0 30px rgba(0,212,255,0.25), 0 0 60px rgba(37,99,235,0.15);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 3D Canvas */
+    #three-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--cyan);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px var(--cyan), 0 0 24px rgba(0,212,255,0.4);
+      transition: width 0.2s, height 0.2s;
+      mix-blend-mode: screen;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 32px; height: 32px;
+      border: 1px solid rgba(0,212,255,0.35);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s;
+    }
+
+    /* Cursor Trail Particles */
+    .trail-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
+    }
+
+    /* ─── RUNNING BOY PET ─── */
+    .runner-pet {
+      position: fixed;
+      z-index: 9997;
+      pointer-events: none;
+      will-change: left, top, transform;
+      filter: drop-shadow(0 0 10px rgba(0,212,255,0.3));
+    }
+    .runner-pet .lottie-container {
+      width: 100px;
+      height: 100px;
+    }
+    .runner-zzz {
+      position: absolute;
+      top: -8px;
+      right: 10px;
+      font-size: 12px;
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      opacity: 0;
+      text-shadow: 0 0 8px var(--cyan);
+      pointer-events: none;
+      transition: opacity 0.5s;
+    }
+    .runner-pet.sleeping .runner-zzz {
+      opacity: 1;
+      animation: zzz-float 2s ease-in-out infinite;
+    }
+    @keyframes zzz-float {
+      0%, 100% { opacity: 0; transform: translateY(0) scale(0.7); }
+      50% { opacity: 0.8; transform: translateY(-12px) scale(1); }
+    }
+
+    /* Scanlines */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.012) 2px,
+        rgba(0,0,0,0.012) 4px
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Corner decorations */
+    .corner-dec {
+      position: fixed;
+      width: 50px; height: 50px;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .corner-dec.tl { top: 10px; left: 10px; border-top: 1px solid rgba(0,212,255,0.25); border-left: 1px solid rgba(0,212,255,0.25); border-radius: 3px 0 0 0; }
+    .corner-dec.tr { top: 10px; right: 10px; border-top: 1px solid rgba(0,212,255,0.25); border-right: 1px solid rgba(0,212,255,0.25); border-radius: 0 3px 0 0; }
+    .corner-dec.bl { bottom: 10px; left: 10px; border-bottom: 1px solid rgba(0,212,255,0.25); border-left: 1px solid rgba(0,212,255,0.25); border-radius: 0 0 0 3px; }
+    .corner-dec.br { bottom: 10px; right: 10px; border-bottom: 1px solid rgba(0,212,255,0.25); border-right: 1px solid rgba(0,212,255,0.25); border-radius: 0 0 3px 0; }
+
+    /* Vignette overlay */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(2,5,12,0.55) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ─── LOADER ─── */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: #020408;
+      z-index: 50000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+    .loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(200,225,255,0.5);
+      font-weight: 300;
+    }
+    .loader-ring-container {
+      position: relative;
+      width: 100px;
+      height: 100px;
+    }
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      animation: spin 2s linear infinite;
+    }
+    .loader-ring:nth-child(1) {
+      border-top-color: var(--cyan);
+      animation-duration: 1.4s;
+      box-shadow: inset 0 0 15px rgba(0,212,255,0.05), 0 0 15px rgba(0,212,255,0.15);
+    }
+    .loader-ring:nth-child(2) {
+      inset: 10px;
+      border-right-color: var(--blue);
+      animation-duration: 1.9s;
+      animation-direction: reverse;
+    }
+    .loader-ring:nth-child(3) {
+      inset: 20px;
+      border-bottom-color: var(--violet);
+      animation-duration: 2.4s;
+    }
+    .loader-core {
+      position: absolute;
+      inset: 34px;
+      background: radial-gradient(circle, var(--cyan), var(--blue));
+      border-radius: 50%;
+      animation: pulse-core 1.4s ease-in-out infinite;
+      box-shadow: 0 0 25px var(--cyan);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse-core {
+      0%,100% { transform: scale(0.85); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .loader-bar-wrap {
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .loader-bar-track {
+      height: 2px;
+      background: rgba(0,212,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      box-shadow: 0 0 8px var(--cyan);
+      border-radius: 2px;
+      transition: width 0.15s ease;
+    }
+    .loader-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(140,180,220,0.4);
+      letter-spacing: 2px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* ─── SHOCKWAVE ─── */
+    .shockwave {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 50;
+      border: 1.5px solid var(--cyan);
+      transform: translate(-50%, -50%) scale(0);
+      animation: shockwave-anim 0.7s ease-out forwards;
+    }
+    @keyframes shockwave-anim {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.7; width: 10px; height: 10px; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; width: 250px; height: 250px; }
+    }
+
+    /* ─── SCROLL TO TOP ─── */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 500;
+      width: 44px;
+      height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--cyan);
+      cursor: none;
+      backdrop-filter: blur(16px);
+      transition: all 0.35s;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .scroll-top:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--glow-sm);
+      transform: translateY(-3px);
+    }
+
+    /* LAYOUT */
+    .wrapper { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 3; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(5,10,20,0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--cyan), var(--cyan2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text2);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.25s;
+    }
+    .nav-links a:hover {
+      color: var(--cyan);
+      background: rgba(0,212,255,0.08);
+    }
+    .nav-cta {
+      padding: 8px 20px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      border: none;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(0,212,255,0.3);
+      text-decoration: none;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,212,255,0.45); }
+
+    /* HERO */
+    .hero {
+      padding: 140px 0 100px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 30px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      animation: fade-in 0.6s ease;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--emerald);
+      border-radius: 50%;
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100%{ box-shadow: 0 0 0 0 rgba(0,232,135,0.6); }
+      50%{ box-shadow: 0 0 0 5px rgba(0,232,135,0); }
+    }
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 800;
+      line-height: 1.0;
+      margin-bottom: 16px;
+      animation: slide-up 0.7s ease both;
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan2) 40%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title {
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: var(--text2);
+      font-weight: 400;
+      margin-bottom: 28px;
+      animation: slide-up 0.8s ease both;
+      letter-spacing: 0.5px;
+    }
+    .hero-title strong { color: var(--text); font-weight: 600; }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 44px;
+      animation: slide-up 0.9s ease both;
+    }
+    .tag {
+      padding: 6px 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.25s;
+    }
+    .tag:hover { border-color: var(--border-hover); color: var(--cyan); background: rgba(0,212,255,0.07); }
+    .tag.cert {
+      background: rgba(255,179,0,0.08);
+      border-color: rgba(255,179,0,0.3);
+      color: var(--amber);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: slide-up 1s ease both;
+    }
+    .btn-primary {
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      border: none;
+      border-radius: var(--radius);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 28px rgba(0,212,255,0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,212,255,0.5); }
+    .btn-secondary {
+      padding: 14px 32px;
+      background: transparent;
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { background: rgba(0,212,255,0.07); border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 60px 0;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      transition: all 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .stat-card.qa::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+    .stat-card.bi::before { background: linear-gradient(90deg, var(--amber), var(--rose)); }
+    .stat-card.devops::before { background: linear-gradient(90deg, var(--emerald), var(--cyan2)); }
+    .stat-card.cert::before { background: linear-gradient(90deg, var(--violet), var(--rose)); }
+    .stat-card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: var(--glow-md); }
+    .stat-card:hover::before { opacity: 1; }
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-card.qa .stat-num { color: var(--cyan); }
+    .stat-card.bi .stat-num { color: var(--amber); }
+    .stat-card.devops .stat-num { color: var(--emerald); }
+    .stat-card.cert .stat-num { color: var(--violet); }
+    .stat-label { font-size: 12px; color: var(--text2); letter-spacing: 1px; font-weight: 500; }
+
+    /* SECTIONS */
+    section { padding: 80px 0; }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--cyan);
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .section-title span {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-sub {
+      margin-top: 12px;
+      font-size: 16px;
+      color: var(--text2);
+      max-width: 560px;
+    }
+
+    /* SUMMARY */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+    .summary-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--cyan2));
+    }
+    .summary-text {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text2);
+    }
+    .summary-text strong { color: var(--text); font-weight: 600; }
+    .summary-text em { color: var(--cyan); font-style: normal; font-weight: 600; }
+
+    .summary-highlight-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .highlight-pill {
+      padding: 8px 18px;
+      background: rgba(0,212,255,0.06);
+      border: 1px solid rgba(0,212,255,0.18);
+      border-radius: 30px;
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .skill-category {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      transition: all 0.35s;
+    }
+    .skill-category:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .skill-category.wide { grid-column: 1 / -1; }
+    .skill-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .skill-cat-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .icon-bg-cyan { background: rgba(0,212,255,0.12); }
+    .icon-bg-amber { background: rgba(255,179,0,0.12); }
+    .icon-bg-emerald { background: rgba(0,232,135,0.12); }
+    .icon-bg-violet { background: rgba(124,90,246,0.12); }
+    .skill-cat-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .skill-cat-count {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text3);
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-tag {
+      padding: 5px 13px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .skill-tag:hover { border-color: var(--border-hover); color: var(--cyan); background: rgba(0,212,255,0.06); }
+    .skill-tag.core { border-color: rgba(0,212,255,0.25); color: var(--cyan); }
+    .skill-tag.amber { border-color: rgba(255,179,0,0.25); color: var(--amber); }
+    .skill-tag.emerald { border-color: rgba(0,232,135,0.25); color: var(--emerald); }
+    .skill-tag.violet { border-color: rgba(124,90,246,0.25); color: var(--violet); }
+
+    /* PROFICIENCY BARS */
+    .proficiency-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .prof-item { display: flex; flex-direction: column; gap: 6px; }
+    .prof-header { display: flex; justify-content: space-between; align-items: center; }
+    .prof-name { font-size: 13px; color: var(--text2); font-weight: 500; }
+    .prof-pct { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); }
+    .prof-track {
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .prof-fill {
+      height: 100%;
+      border-radius: 4px;
+      width: 0;
+      animation: grow-bar 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes grow-bar { to { width: var(--w); } }
+    .fill-cyan { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    .fill-amber { background: linear-gradient(90deg, #b45309, var(--amber)); }
+    .fill-emerald { background: linear-gradient(90deg, #059669, var(--emerald)); }
+    .fill-violet { background: linear-gradient(90deg, var(--blue), var(--violet)); }
+
+    /* EXPERIENCE */
+    .exp-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .exp-timeline::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--cyan), var(--violet), transparent);
+      opacity: 0.3;
+    }
+    .exp-item {
+      display: flex;
+      gap: 28px;
+      padding-bottom: 40px;
+      position: relative;
+    }
+    .exp-dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      padding-top: 6px;
+    }
+    .exp-dot {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--border-hover);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .exp-content {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      backdrop-filter: blur(20px);
+      transition: all 0.35s;
+    }
+    .exp-content:hover { border-color: var(--border-hover); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+    .exp-role { font-size: 18px; font-weight: 700; color: var(--text); }
+    .exp-company { font-size: 13px; color: var(--cyan); font-weight: 600; margin-bottom: 4px; }
+    .exp-period {
+      padding: 4px 12px;
+      background: rgba(0,212,255,0.07);
+      border: 1px solid rgba(0,212,255,0.15);
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text3);
+      white-space: nowrap;
+    }
+    .exp-bullets { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .exp-bullet {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+    .exp-bullet::before {
+      content: '▸';
+      color: var(--cyan);
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 12px;
+    }
+    .exp-bullet strong { color: var(--text); font-weight: 600; }
+    .exp-bullet em { color: var(--emerald); font-style: normal; font-weight: 600; }
+    .impact-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .impact-chip {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.5px;
+    }
+    .chip-green { background: rgba(0,232,135,0.12); color: var(--emerald); border: 1px solid rgba(0,232,135,0.25); }
+    .chip-blue { background: rgba(0,212,255,0.10); color: var(--cyan); border: 1px solid rgba(0,212,255,0.22); }
+    .chip-amber { background: rgba(255,179,0,0.10); color: var(--amber); border: 1px solid rgba(255,179,0,0.22); }
+
+    /* TOOLS MATRIX */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+      backdrop-filter: blur(10px);
+    }
+    .tool-card:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: var(--glow-sm); }
+    .tool-icon { font-size: 28px; margin-bottom: 10px; line-height: 1; }
+    .tool-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .tool-category { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* CERTIFICATIONS */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      transition: all 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,179,0,0.04), transparent);
+      pointer-events: none;
+    }
+    .cert-card:hover { border-color: rgba(255,179,0,0.35); transform: translateY(-4px); }
+    .cert-badge { font-size: 40px; margin-bottom: 14px; }
+    .cert-name { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .cert-issuer { font-size: 12px; color: var(--amber); font-weight: 600; margin-bottom: 8px; }
+    .cert-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+    .cert-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 12px;
+    }
+    .cert-earned { background: rgba(0,232,135,0.12); color: var(--emerald); border: 1px solid rgba(0,232,135,0.25); }
+    .cert-planned { background: rgba(0,212,255,0.10); color: var(--cyan); border: 1px solid rgba(0,212,255,0.22); }
+
+    /* ROADMAP */
+    .roadmap-phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      transition: all 0.35s;
+    }
+    .phase-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .phase1 .phase-badge { background: rgba(0,212,255,0.10); color: var(--cyan); border: 1px solid rgba(0,212,255,0.22); }
+    .phase2 .phase-badge { background: rgba(124,90,246,0.10); color: var(--violet); border: 1px solid rgba(124,90,246,0.22); }
+    .phase3 .phase-badge { background: rgba(0,232,135,0.10); color: var(--emerald); border: 1px solid rgba(0,232,135,0.22); }
+    .phase-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .phase-duration { font-size: 12px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-bottom: 18px; }
+    .phase-items { display: flex; flex-direction: column; gap: 10px; }
+    .phase-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+    .phase-item-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+    /* KEYWORD BANK */
+    .keywords-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      backdrop-filter: blur(20px);
+    }
+    .keyword-group { margin-bottom: 28px; }
+    .keyword-group:last-child { margin-bottom: 0; }
+    .keyword-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .keyword-group-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-hover), transparent);
+    }
+    .keyword-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .keyword {
+      padding: 5px 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--text2);
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .keyword:hover { border-color: var(--border-hover); color: var(--text); }
+    .keyword.hot { border-color: rgba(0,212,255,0.3); color: var(--cyan); }
+    .keyword.warm { border-color: rgba(255,179,0,0.25); color: var(--amber); }
+
+    /* LINKEDIN / CTA */
+    .cta-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 0%, rgba(0,212,255,0.08), transparent 60%),
+        radial-gradient(ellipse 40% 60% at 50% 100%, rgba(124,90,246,0.06), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .cta-title span {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cta-sub { font-size: 16px; color: var(--text2); margin-bottom: 36px; position: relative; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
+    .footer-text { font-size: 13px; color: var(--text3); }
+    .footer-text span { color: var(--cyan); }
+
+    /* ANIMATIONS */
+    @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+    @keyframes slide-up { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Intersection observer animation classes */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skills-grid .skill-category.wide { grid-column: 1; }
+      .roadmap-phases { grid-template-columns: 1fr; }
+      .proficiency-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .tools-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+      .cta-section { padding: 36px 24px; }
+      .summary-card { padding: 24px; }
+    }
+
+    /* Print styles for ATS-friendly plain text export hint */
+    @media print {
+      nav, .hero-actions, .cta-section { display: none; }
+      body { background: white; color: black; }
+      .stat-card, .skill-category, .exp-content, .cert-card { border: 1px solid #ccc; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,0.4); }
+  </style>
+</head>
+<body>
+<!-- LOADER -->
+<div class="loader-overlay" id="loader">
+  <div class="loader-logo">Jinesh Patil</div>
+  <div class="loader-ring-container">
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-core"></div>
+  </div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-fill"></div>
+    </div>
+    <div class="loader-status" id="loader-status">Initializing 3D Engine...</div>
+  </div>
+</div>
+
+<!-- 3D BACKGROUND CANVAS -->
+<canvas id="three-bg"></canvas>
+
+<!-- SCANLINES & VIGNETTE OVERLAYS -->
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<!-- CORNER DECORATIONS -->
+<div class="corner-dec tl"></div>
+<div class="corner-dec tr"></div>
+<div class="corner-dec bl"></div>
+<div class="corner-dec br"></div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- RUNNING BOY PET -->
+<div class="runner-pet" id="runner-pet">
+  <div class="lottie-container" id="lottie-runner"></div>
+  <span class="runner-zzz">z z z</span>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">JP // Portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#keywords">ATS Keywords</a></li>
+    </ul>
+    <a href="mailto:your@email.com" class="nav-cta">Hire Me →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="wrapper">
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Open to Work — Senior Roles
+    </div>
+    <h1 class="hero-name">
+      Jinesh <span>Patil</span>
+    </h1>
+    <p class="hero-title">
+      <strong>QA Automation Engineer</strong> &nbsp;×&nbsp; <strong>Power BI / Data Analytics Specialist</strong>
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Playwright</span>
+      <span class="tag">Python</span>
+      <span class="tag">Power BI</span>
+      <span class="tag">DAX</span>
+      <span class="tag">Azure ADF</span>
+      <span class="tag">CI/CD</span>
+      <span class="tag">Selenium</span>
+      <span class="tag">SQL</span>
+      <span class="tag">Docker</span>
+      <span class="tag">BDD/Cucumber</span>
+      <span class="tag cert">✅ PL-300 Certified</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">
+        <span>View Experience</span>
+        <span>↓</span>
+      </a>
+      <a href="#keywords" class="btn-secondary">
+        <span>ATS Keywords</span>
+        <span>→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- STATS ROW -->
+  <div class="stats-row animate-on-scroll">
+    <div class="stat-card qa">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">QA Skills Across Full Testing Pyramid</div>
+    </div>
+    <div class="stat-card bi">
+      <div class="stat-num">9+</div>
+      <div class="stat-label">Power BI & Data Analytics Capabilities</div>
+    </div>
+    <div class="stat-card devops">
+      <div class="stat-num">60%</div>
+      <div class="stat-label">Regression Time Reduction via Automation</div>
+    </div>
+    <div class="stat-card cert">
+      <div class="stat-num">PL-300</div>
+      <div class="stat-label">Microsoft Certified Power BI Analyst</div>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL SUMMARY -->
+  <section id="summary">
+    <div class="section-header animate-on-scroll">
+      <div class="section-eyebrow">About Me</div>
+      <h2 class="section-title">Professional <span>Summary</span></h2>
+    </div>
+    <div class="summary-card animate-on-scroll">
+      <p class="summary-text">
+        Results-driven <strong>QA Automation Engineer and Data Analytics Specialist</strong> with hands-on expertise in building scalable end-to-end test automation frameworks using <em>Playwright, Python, and Selenium</em> — integrated directly into CI/CD pipelines via <em>GitHub Actions and Jenkins</em>. Simultaneously a certified <em>Power BI Developer (PL-300)</em> who designs star schema data models, engineers Azure ADF pipelines, optimizes complex DAX measures, and delivers executive-grade dashboards with real-time KPIs that directly inform business decisions.
+      </p>
+      <p class="summary-text" style="margin-top:16px;">
+        My edge is thinking in <strong>systems</strong> — whether architecting a test automation pipeline or a data pipeline, I engineer for <em>reliability, scalability, and measurable business value</em>. This hybrid positioning unlocks hard-to-fill roles such as <strong>DataOps Engineer, Analytics Engineer, SDET, or Data Quality Engineer</strong> — roles commanding 15–25% salary premiums over single-track specialists.
+      </p>
+      <div class="summary-highlight-row">
+        <span class="highlight-pill">🎯 Shift-Left Testing</span>
+        <span class="highlight-pill">⚡ CI/CD Integration</span>
+        <span class="highlight-pill">📊 DAX Optimization</span>
+        <span class="highlight-pill">☁️ Azure ADF + Synapse</span>
+        <span class="highlight-pill">🤖 AI in QA</span>
+        <span class="highlight-pill">🛡️ OWASP Security</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE SKILLS -->
+  <section id="skills">
+    <div class="section-header animate-on-scroll">
+      <div class="section-eyebrow">Capabilities</div>
+      <h2 class="section-title">Core <span>Skills</span></h2>
+      <p class="section-sub">Categorized, ATS-optimized, and aligned to 2026 hiring trends for QA Automation and Data Analytics roles.</p>
+    </div>
+
+    <div class="skills-grid">
+      <!-- QA Automation -->
+      <div class="skill-category animate-on-scroll">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon icon-bg-cyan">⚙️</div>
+          <div>
+            <div class="skill-cat-name">QA Automation & Testing</div>
+          </div>
+          <div class="skill-cat-count">8 areas</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag core">Playwright (Advanced)</span>
+          <span class="skill-tag core">Selenium WebDriver</span>
+          <span class="skill-tag core">Cypress</span>
+          <span class="skill-tag core">Python</span>
+          <span class="skill-tag">PyTest</span>
+          <span class="skill-tag">TestNG</span>
+          <span class="skill-tag">BDD / Cucumber</span>
+          <span class="skill-tag">Gherkin</span>
+          <span class="skill-tag">Page Object Model</span>
+          <span class="skill-tag">REST API Testing</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Swagger / OpenAPI</span>
+          <span class="skill-tag">JMeter (Performance)</span>
+          <span class="skill-tag">OWASP Top 10</span>
+          <span class="skill-tag">Shift-Left Testing</span>
+          <span class="skill-tag">Test Data Management</span>
+          <span class="skill-tag">Self-Healing Tests</span>
+          <span class="skill-tag">Manual Testing</span>
+          <span class="skill-tag">Exploratory Testing</span>
+          <span class="skill-tag">AI in QA</span>
+        </div>
+      </div>
+
+      <!-- Power BI / Data -->
+      <div class="skill-category animate-on-scroll">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon icon-bg-amber">📊</div>
+          <div>
+            <div class="skill-cat-name">Data Analytics & Power BI</div>
+          </div>
+          <div class="skill-cat-count">9 areas</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag amber">Power BI Desktop</span>
+          <span class="skill-tag amber">Power BI Service</span>
+          <span class="skill-tag amber">DAX Optimization</span>
+          <span class="skill-tag amber">Power Query (M)</span>
+          <span class="skill-tag">Star Schema</span>
+          <span class="skill-tag">Data Modeling</span>
+          <span class="skill-tag">Azure ADF</span>
+          <span class="skill-tag">Azure Synapse</span>
+          <span class="skill-tag">ETL Design</span>
+          <span class="skill-tag">SQL / T-SQL</span>
+          <span class="skill-tag">Row-Level Security</span>
+          <span class="skill-tag">KPI Design</span>
+          <span class="skill-tag">Dashboard Storytelling</span>
+          <span class="skill-tag">Real-Time Analytics</span>
+          <span class="skill-tag">Data Governance</span>
+          <span class="skill-tag">DirectQuery</span>
+          <span class="skill-tag">Incremental Refresh</span>
+        </div>
+      </div>
+
+      <!-- DevOps / CI/CD -->
+      <div class="skill-category animate-on-scroll">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon icon-bg-emerald">🔄</div>
+          <div>
+            <div class="skill-cat-name">DevOps, CI/CD & Cloud</div>
+          </div>
+          <div class="skill-cat-count">5 areas</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag emerald">GitHub Actions</span>
+          <span class="skill-tag emerald">Jenkins</span>
+          <span class="skill-tag emerald">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">Azure Cloud</span>
+          <span class="skill-tag">AWS Basics</span>
+          <span class="skill-tag">Pipeline Automation</span>
+          <span class="skill-tag">Test Containerization</span>
+        </div>
+      </div>
+
+      <!-- Methodologies -->
+      <div class="skill-category animate-on-scroll">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon icon-bg-violet">🤝</div>
+          <div>
+            <div class="skill-cat-name">Methodologies & Practices</div>
+          </div>
+          <div class="skill-cat-count">4 areas</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag violet">Agile / Scrum</span>
+          <span class="skill-tag violet">Test Pyramid Design</span>
+          <span class="skill-tag violet">TDD / BDD</span>
+          <span class="skill-tag">Data-Driven Testing</span>
+          <span class="skill-tag">Test Architecture Design</span>
+          <span class="skill-tag">Risk-Based Testing</span>
+          <span class="skill-tag">JIRA / Defect Tracking</span>
+          <span class="skill-tag">Technical Documentation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proficiency Bars -->
+    <div class="skill-category" style="margin-top: 20px;">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon icon-bg-cyan">📈</div>
+        <div class="skill-cat-name">Proficiency Levels</div>
+      </div>
+      <div class="proficiency-grid animate-on-scroll">
+
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">Playwright + Python</span><span class="prof-pct">92%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-cyan" style="--w:92%; --delay:0.1s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">Power BI + DAX</span><span class="prof-pct">88%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-amber" style="--w:88%; --delay:0.15s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">SQL / T-SQL</span><span class="prof-pct">90%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-cyan" style="--w:90%; --delay:0.2s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">Azure (ADF, Synapse)</span><span class="prof-pct">72%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-violet" style="--w:72%; --delay:0.25s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">CI/CD (GitHub Actions)</span><span class="prof-pct">82%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-emerald" style="--w:82%; --delay:0.3s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">API Testing (Postman)</span><span class="prof-pct">80%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-cyan" style="--w:80%; --delay:0.35s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">BDD / Cucumber</span><span class="prof-pct">75%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-violet" style="--w:75%; --delay:0.4s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">Power Query (M Language)</span><span class="prof-pct">80%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-amber" style="--w:80%; --delay:0.45s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">Docker / Kubernetes</span><span class="prof-pct">65%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-emerald" style="--w:65%; --delay:0.5s"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-header"><span class="prof-name">JMeter Performance</span><span class="prof-pct">68%</span></div>
+          <div class="prof-track"><div class="prof-fill fill-cyan" style="--w:68%; --delay:0.55s"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header animate-on-scroll">
+      <div class="section-eyebrow">Work History</div>
+      <h2 class="section-title">Experience & <span>Impact</span></h2>
+      <p class="section-sub">CAR-framework bullet points with measurable business outcomes. Replace [placeholders] with your actual metrics.</p>
+    </div>
+
+    <div class="exp-timeline">
+
+      <!-- Current Role -->
+      <div class="exp-item animate-on-scroll">
+        <div class="exp-dot-col">
+          <div class="exp-dot">⚡</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">QA Automation Engineer & BI Specialist</div>
+              <div class="exp-company">[Your Company Name] · [City / Remote]</div>
+            </div>
+            <div class="exp-period">2022 — Present</div>
+          </div>
+          <div class="exp-bullets">
+            <div class="exp-bullet">
+              <strong>Architected</strong> a scalable E2E test automation framework using <strong>Playwright + Python</strong> with Page Object Model design, reducing manual regression cycle time by <em>~60%</em> and enabling full CI/CD test integration.
+            </div>
+            <div class="exp-bullet">
+              <strong>Built</strong> a comprehensive <strong>REST API testing layer</strong> using Postman and PyTest, achieving <em>95%+ API coverage</em> across critical microservices and catching integration defects before UAT.
+            </div>
+            <div class="exp-bullet">
+              <strong>Integrated</strong> automated test suites into <strong>GitHub Actions CI/CD pipelines</strong> with parallel test execution, cutting pipeline feedback time from 45 min to <em>under 12 minutes</em>.
+            </div>
+            <div class="exp-bullet">
+              <strong>Implemented shift-left testing</strong> strategies — embedding QA checkpoints in sprint planning and PR reviews — reducing production bug escape rate by <em>35%</em> over two quarters.
+            </div>
+            <div class="exp-bullet">
+              <strong>Designed BDD test scenarios</strong> using <strong>Cucumber/Gherkin</strong> with product owners, bridging business requirements to technical acceptance criteria.
+            </div>
+            <div class="exp-bullet">
+              <strong>Delivered</strong> executive-grade <strong>Power BI dashboards</strong> tracking [X] KPIs for [department], reducing report delivery time from <em>3 days to real-time self-service</em>.
+            </div>
+            <div class="exp-bullet">
+              <strong>Optimized complex DAX measures</strong> (CALCULATE, SAMEPERIODLASTYEAR, DATEADD) improving render performance by <em>~40%</em> on datasets with 10M+ rows.
+            </div>
+            <div class="exp-bullet">
+              <strong>Built Azure Data Factory pipelines</strong> to ingest data from [X] source systems into a centralized data lake, reducing manual data prep effort by <em>70%</em>.
+            </div>
+            <div class="exp-bullet">
+              <strong>Established Row-Level Security (RLS)</strong> and workspace governance controls across [X] user roles in Power BI Service, ensuring data access compliance.
+            </div>
+          </div>
+          <div class="impact-chips">
+            <span class="impact-chip chip-green">↓ 60% Regression Time</span>
+            <span class="impact-chip chip-blue">95% API Coverage</span>
+            <span class="impact-chip chip-green">↓ 35% Bug Escape Rate</span>
+            <span class="impact-chip chip-amber">Real-Time BI Dashboard</span>
+            <span class="impact-chip chip-green">↓ 70% Manual Data Prep</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Previous Role -->
+      <div class="exp-item animate-on-scroll">
+        <div class="exp-dot-col">
+          <div class="exp-dot">🔍</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Manual QA Engineer / Junior Automation</div>
+              <div class="exp-company">[Previous Company] · [City]</div>
+            </div>
+            <div class="exp-period">2021 — 2022</div>
+          </div>
+          <div class="exp-bullets">
+            <div class="exp-bullet">
+              Performed <strong>manual exploratory and regression testing</strong> across [X] features, documenting [X] defects and achieving [X]% test coverage before each release.
+            </div>
+            <div class="exp-bullet">
+              Authored <strong>test plans, test cases, and defect reports</strong> following Agile sprint ceremonies with JIRA-based defect lifecycle management.
+            </div>
+            <div class="exp-bullet">
+              Developed <strong>SQL queries</strong> for backend validation and ETL output verification, ensuring data integrity across transformation layers.
+            </div>
+            <div class="exp-bullet">
+              Began <strong>transition to automation</strong> — introduced Python-based test scripts and initial Playwright setup, laying the foundation for the automated framework delivered in the next role.
+            </div>
+          </div>
+          <div class="impact-chips">
+            <span class="impact-chip chip-blue">Manual → Automation Progression</span>
+            <span class="impact-chip chip-green">SQL Data Validation</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TOOLS MATRIX -->
+  <section id="tools">
+    <div class="section-header animate-on-scroll">
+      <div class="section-eyebrow">Tech Stack</div>
+      <h2 class="section-title">Tools & <span>Technologies</span></h2>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🎭</div><div class="tool-name">Playwright</div><div class="tool-category">E2E Automation</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🐍</div><div class="tool-name">Python</div><div class="tool-category">Language</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🌐</div><div class="tool-name">Selenium</div><div class="tool-category">Web Automation</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🌲</div><div class="tool-name">Cypress</div><div class="tool-category">JS Testing</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">📮</div><div class="tool-name">Postman</div><div class="tool-category">API Testing</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🥒</div><div class="tool-name">Cucumber</div><div class="tool-category">BDD Framework</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">⚡</div><div class="tool-name">JMeter</div><div class="tool-category">Performance Testing</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🐳</div><div class="tool-name">Docker</div><div class="tool-category">Containerization</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">⚙️</div><div class="tool-name">GitHub Actions</div><div class="tool-category">CI/CD</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🏗️</div><div class="tool-name">Jenkins</div><div class="tool-category">CI/CD</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">📊</div><div class="tool-name">Power BI</div><div class="tool-category">BI Platform</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">📐</div><div class="tool-name">DAX</div><div class="tool-category">Data Formulas</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🔀</div><div class="tool-name">Power Query (M)</div><div class="tool-category">Data Transform</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">☁️</div><div class="tool-name">Azure ADF</div><div class="tool-category">Data Pipeline</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🔬</div><div class="tool-name">Synapse Analytics</div><div class="tool-category">Data Warehouse</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">🗄️</div><div class="tool-name">SQL / T-SQL</div><div class="tool-category">Database</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">📁</div><div class="tool-name">Git / GitHub</div><div class="tool-category">Version Control</div></div>
+      <div class="tool-card animate-on-scroll"><div class="tool-icon">📋</div><div class="tool-name">JIRA</div><div class="tool-category">Project Mgmt</div></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-header animate-on-scroll">
+      <div class="section-eyebrow">Credentials</div>
+      <h2 class="section-title">Certifications & <span>Roadmap</span></h2>
+    </div>
+
+    <div class="certs-grid">
+      <div class="cert-card animate-on-scroll">
+        <div class="cert-badge">🏆</div>
+        <div class="cert-name">Microsoft PL-300</div>
+        <div class="cert-issuer">Microsoft Certified: Power BI Data Analyst Associate</div>
+        <div class="cert-desc">Applied in production: deployment pipelines, workspace governance, sensitivity labeling, RLS, and DAX-optimized dashboards.</div>
+        <div class="cert-status cert-earned">✅ EARNED</div>
+      </div>
+      <div class="cert-card animate-on-scroll">
+        <div class="cert-badge">☁️</div>
+        <div class="cert-name">DP-900</div>
+        <div class="cert-issuer">Microsoft Azure Data Fundamentals</div>
+        <div class="cert-desc">Foundational Azure data services, SQL vs NoSQL, data processing, and cloud data concepts. Strong stepping stone to DP-600.</div>
+        <div class="cert-status cert-planned">🎯 NEXT — Q3 2026</div>
+      </div>
+      <div class="cert-card animate-on-scroll">
+        <div class="cert-badge">🌐</div>
+        <div class="cert-name">AZ-900</div>
+        <div class="cert-issuer">Microsoft Azure Fundamentals</div>
+        <div class="cert-desc">Core Azure services, governance, security, and pricing. Validates cloud credibility for both QA and data engineering roles.</div>
+        <div class="cert-status cert-planned">🎯 NEXT — Q3 2026</div>
+      </div>
+      <div class="cert-card animate-on-scroll">
+        <div class="cert-badge">🧪</div>
+        <div class="cert-name">ISTQB Foundation</div>
+        <div class="cert-issuer">ISTQB — International Software Testing Qualifications Board</div>
+        <div class="cert-desc">Global testing standard. Validates systematic test design, bug lifecycle, and quality process knowledge for enterprise credibility.</div>
+        <div class="cert-status cert-planned">📌 PLANNED — Mid 2026</div>
+      </div>
+      <div class="cert-card animate-on-scroll">
+        <div class="cert-badge">🔥</div>
+        <div class="cert-name">DP-600</div>
+        <div class="cert-issuer">Microsoft Fabric Analytics Engineer Associate</div>
+        <div class="cert-desc">Next-gen Microsoft Fabric including Lakehouses, Dataflows Gen2, and real-time analytics. Positions for senior data engineering roles.</div>
+        <div class="cert-status cert-planned">📌 PLANNED — Late 2026</div>
+      </div>
+      <div class="cert-card animate-on-scroll">
+        <div class="cert-badge">🚀</div>
+        <div class="cert-name">AWS CCP</div>
+        <div class="cert-issuer">AWS Certified Cloud Practitioner</div>
+        <div class="cert-desc">Entry-level AWS credential for organizations running on Amazon Cloud. Complements Azure expertise for multi-cloud positioning.</div>
+        <div class="cert-status cert-planned">🔭 FUTURE — 2027</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING ROADMAP -->
+  <section id="roadmap">
+    <div class="section-header animate-on-scroll">
+      <div class="section-eyebrow">Learning Strategy</div>
+      <h2 class="section-title">Skill Gap + <span>Roadmap</span></h2>
+      <p class="section-sub">A structured 3-phase plan from quick wins to future-proof senior positioning.</p>
+    </div>
+
+    <div class="roadmap-phases">
+      <div class="phase-card phase1 animate-on-scroll">
+        <div class="phase-badge">Phase 01</div>
+        <div class="phase-title">Quick Wins</div>
+        <div class="phase-duration">Months 0–3 · Close visible gaps</div>
+        <div class="phase-items">
+          <div class="phase-item"><span class="phase-item-icon">📮</span><span>Postman Student Expert + API test suite on GitHub</span></div>
+          <div class="phase-item"><span class="phase-item-icon">🥒</span><span>Add Cucumber/Gherkin BDD layer to Playwright project</span></div>
+          <div class="phase-item"><span class="phase-item-icon">⚡</span><span>JMeter fundamentals + publish HTML performance report</span></div>
+          <div class="phase-item"><span class="phase-item-icon">📐</span><span>DAX.do challenges + SQLBI DAX Patterns (5 complex measures)</span></div>
+          <div class="phase-item"><span class="phase-item-icon">🐳</span><span>Containerize Playwright suite with Docker + CI integration</span></div>
+        </div>
+      </div>
+      <div class="phase-card phase2 animate-on-scroll">
+        <div class="phase-badge">Phase 02</div>
+        <div class="phase-title">Strategic Upskilling</div>
+        <div class="phase-duration">Months 3–6 · Mid-senior positioning</div>
+        <div class="phase-items">
+          <div class="phase-item"><span class="phase-item-icon">⚙️</span><span>Full GitHub Actions QA pipeline: lint → unit → API → E2E → report</span></div>
+          <div class="phase-item"><span class="phase-item-icon">☁️</span><span>Azure Data Factory pipeline: source → staging → Power BI</span></div>
+          <div class="phase-item"><span class="phase-item-icon">🎓</span><span>DP-900 certification (Azure Data Fundamentals)</span></div>
+          <div class="phase-item"><span class="phase-item-icon">🛡️</span><span>OWASP ZAP basics + 3 documented security test scenarios</span></div>
+          <div class="phase-item"><span class="phase-item-icon">🏗️</span><span>Test architecture documentation with ADRs + README diagrams</span></div>
+        </div>
+      </div>
+      <div class="phase-card phase3 animate-on-scroll">
+        <div class="phase-badge">Phase 03</div>
+        <div class="phase-title">Future-Proofing</div>
+        <div class="phase-duration">Months 6–12 · Senior / lead targeting</div>
+        <div class="phase-items">
+          <div class="phase-item"><span class="phase-item-icon">🤖</span><span>AI in QA: Testim/Mabl exploration + LinkedIn article published</span></div>
+          <div class="phase-item"><span class="phase-item-icon">🧠</span><span>Self-healing locators implemented in Playwright portfolio demo</span></div>
+          <div class="phase-item"><span class="phase-item-icon">☸️</span><span>K8s test grid (Selenoid / Playwright Grid) deployment demo</span></div>
+          <div class="phase-item"><span class="phase-item-icon">📺</span><span>Real-time Power BI streaming dashboard via Azure Event Hub</span></div>
+          <div class="phase-item"><span class="phase-item-icon">🔥</span><span>DP-600 Microsoft Fabric Analytics Engineer certification</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATS KEYWORDS -->
+  <section id="keywords">
+    <div class="section-header animate-on-scroll">
+      <div class="section-eyebrow">ATS Optimization</div>
+      <h2 class="section-title">Keyword <span>Bank</span></h2>
+      <p class="section-sub">60+ ATS-critical keywords aligned to 2026 hiring trends. Embed these throughout your resume, LinkedIn, and cover letters.</p>
+    </div>
+
+    <div class="keywords-section animate-on-scroll">
+      <div class="keyword-group">
+        <div class="keyword-group-title">⚙️ QA Automation</div>
+        <div class="keyword-cloud">
+          <span class="keyword hot">Test Automation Engineer</span>
+          <span class="keyword hot">SDET</span>
+          <span class="keyword hot">Playwright Automation</span>
+          <span class="keyword hot">Selenium WebDriver</span>
+          <span class="keyword hot">Cypress</span>
+          <span class="keyword hot">PyTest</span>
+          <span class="keyword">TestNG</span>
+          <span class="keyword hot">BDD</span>
+          <span class="keyword">TDD</span>
+          <span class="keyword hot">Cucumber</span>
+          <span class="keyword">Gherkin</span>
+          <span class="keyword">Page Object Model</span>
+          <span class="keyword hot">API Testing</span>
+          <span class="keyword hot">REST API</span>
+          <span class="keyword">Postman</span>
+          <span class="keyword">Schema Validation</span>
+          <span class="keyword hot">JMeter</span>
+          <span class="keyword">Performance Testing</span>
+          <span class="keyword">Load Testing</span>
+          <span class="keyword hot">Shift-Left Testing</span>
+          <span class="keyword">Test Data Management</span>
+          <span class="keyword">Self-Healing Tests</span>
+          <span class="keyword">AI-Powered Testing</span>
+          <span class="keyword">OWASP Top 10</span>
+          <span class="keyword">Security Testing</span>
+          <span class="keyword">Regression Testing</span>
+          <span class="keyword">UAT</span>
+          <span class="keyword">Exploratory Testing</span>
+          <span class="keyword">Agile QA</span>
+          <span class="keyword">Test Strategy</span>
+          <span class="keyword">Defect Tracking</span>
+          <span class="keyword">JIRA</span>
+        </div>
+      </div>
+
+      <div class="keyword-group">
+        <div class="keyword-group-title">📊 Power BI & Data Analytics</div>
+        <div class="keyword-cloud">
+          <span class="keyword warm">Power BI Developer</span>
+          <span class="keyword warm">Power BI Analyst</span>
+          <span class="keyword warm">DAX</span>
+          <span class="keyword warm">DAX Optimization</span>
+          <span class="keyword warm">Power Query</span>
+          <span class="keyword">M Language</span>
+          <span class="keyword warm">Star Schema</span>
+          <span class="keyword">Data Modeling</span>
+          <span class="keyword">Data Warehousing</span>
+          <span class="keyword warm">ETL</span>
+          <span class="keyword">ELT</span>
+          <span class="keyword warm">Azure Data Factory</span>
+          <span class="keyword warm">Azure Synapse</span>
+          <span class="keyword">SQL</span>
+          <span class="keyword">T-SQL</span>
+          <span class="keyword">Data Pipeline</span>
+          <span class="keyword warm">KPI Dashboard</span>
+          <span class="keyword">Business Intelligence</span>
+          <span class="keyword">Data Storytelling</span>
+          <span class="keyword warm">PL-300</span>
+          <span class="keyword warm">Microsoft Certified</span>
+          <span class="keyword">Row-Level Security</span>
+          <span class="keyword">RLS</span>
+          <span class="keyword">Data Governance</span>
+          <span class="keyword">Real-Time Analytics</span>
+          <span class="keyword">DirectQuery</span>
+          <span class="keyword">Incremental Refresh</span>
+          <span class="keyword">Executive Dashboard</span>
+          <span class="keyword">Self-Service BI</span>
+        </div>
+      </div>
+
+      <div class="keyword-group">
+        <div class="keyword-group-title">🔄 DevOps & Cloud</div>
+        <div class="keyword-cloud">
+          <span class="keyword hot">CI/CD Pipeline</span>
+          <span class="keyword hot">GitHub Actions</span>
+          <span class="keyword">Jenkins</span>
+          <span class="keyword hot">Docker</span>
+          <span class="keyword">Kubernetes</span>
+          <span class="keyword hot">Git</span>
+          <span class="keyword">Azure Cloud</span>
+          <span class="keyword">AWS</span>
+          <span class="keyword">Infrastructure as Code</span>
+          <span class="keyword">Pipeline Automation</span>
+          <span class="keyword">DevOps</span>
+          <span class="keyword">Continuous Integration</span>
+          <span class="keyword">Continuous Delivery</span>
+          <span class="keyword">Cloud-Native Testing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / HIRE ME -->
+  <section>
+    <div class="cta-section animate-on-scroll">
+      <h2 class="cta-title">Ready to Build <span>Something Great?</span></h2>
+      <p class="cta-sub">Open to Senior QA Automation, SDET, Power BI Developer, Data Analyst, Analytics Engineer, and DataOps roles — remote or hybrid across India.</p>
+      <div class="cta-actions">
+        <a href="mailto:your@email.com" class="btn-primary">📧 Get in Touch</a>
+        <a href="https://linkedin.com/in/yourhandle" target="_blank" class="btn-secondary">💼 LinkedIn Profile</a>
+        <a href="https://github.com/yourusername" target="_blank" class="btn-secondary">🗂️ GitHub Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINKEDIN CHECKLIST -->
+  <section id="linkedin">
+    <div class="section-header animate-on-scroll">
+      <div class="section-eyebrow">Profile Optimization</div>
+      <h2 class="section-title">LinkedIn <span>Checklist</span></h2>
+    </div>
+    <div class="skill-category animate-on-scroll">
+      <div class="skill-tags" style="flex-direction: column; gap: 12px; align-items: flex-start;">
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:100%;">
+          <span style="font-size:18px;flex-shrink:0;">☐</span>
+          <div><strong style="color:var(--text);">Headline:</strong> <span style="color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:13px;">QA Automation Engineer | Power BI Specialist | Playwright · Python · DAX · Azure | PL-300 Certified</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:100%;">
+          <span style="font-size:18px;flex-shrink:0;">☐</span>
+          <div><strong style="color:var(--text);">About Section:</strong> <span style="color:var(--text2);">Use the LinkedIn story-driven summary from this profile document. ~300 words, ending with your core stack and open-to-work statement.</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:100%;">
+          <span style="font-size:18px;flex-shrink:0;">☐</span>
+          <div><strong style="color:var(--text);">Featured Section:</strong> <span style="color:var(--text2);">Pin GitHub automation project + Power BI dashboard screenshot/demo link</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:100%;">
+          <span style="font-size:18px;flex-shrink:0;">☐</span>
+          <div><strong style="color:var(--text);">Open to Work:</strong> <span style="color:var(--text2);">QA Automation Engineer, SDET, Power BI Developer, Data Analyst, Analytics Engineer</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:100%;">
+          <span style="font-size:18px;flex-shrink:0;">☐</span>
+          <div><strong style="color:var(--text);">Certifications:</strong> <span style="color:var(--text2);">Add PL-300 with Microsoft/Credly verification link</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:100%;">
+          <span style="font-size:18px;flex-shrink:0;">☐</span>
+          <div><strong style="color:var(--text);">Creator Mode:</strong> <span style="color:var(--text2);">Enable + hashtags: #QAAutomation #PowerBI #Python #DataAnalytics #Playwright</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:100%;">
+          <span style="font-size:18px;flex-shrink:0;">☐</span>
+          <div><strong style="color:var(--text);">Content:</strong> <span style="color:var(--text2);">Post 1 QA or Power BI insight per week — article, tutorial, or project showcase. LinkedIn algorithm rewards consistency.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrapper">
+    <p class="footer-text">
+      <span>Jinesh Patil</span> · QA Automation Engineer × Power BI Specialist · 
+      <span>PL-300 Certified</span> · Open to Senior Roles · 
+      Generated April 2026 | Profile v2.0 | 2026 Hiring-Ready
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.animate-on-scroll').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Stagger animations for groups of child elements
+  document.querySelectorAll('.tools-grid .tool-card, .certs-grid .cert-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.05}s`;
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--cyan)' : '';
+      a.style.background = a.getAttribute('href') === `#${current}` ? 'rgba(0,212,255,0.08)' : '';
+    });
+  });
+
+  // Smooth number count-up animation for stats
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const text = el.textContent.trim();
+    // Only animate purely numeric values
+    const num = parseInt(text);
+    if (!isNaN(num) && text === String(num)) {
+      el.textContent = '0';
+      const io = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          let start = 0;
+          const step = num / 40;
+          const ticker = setInterval(() => {
+            start = Math.min(start + step, num);
+            el.textContent = Math.round(start);
+            if (start >= num) clearInterval(ticker);
+          }, 30);
+          io.disconnect();
+        }
+      }, { threshold: 0.5 });
+      io.observe(el);
+    }
+  });
+</script>
+
+<!-- LOADER ANIMATION -->
+<script>
+(function() {
+  const fill = document.getElementById('loader-fill');
+  const status = document.getElementById('loader-status');
+  const overlay = document.getElementById('loader');
+  if (!fill || !overlay) return;
+
+  const stages = [
+    { pct: 15, text: 'Loading Three.js engine...' },
+    { pct: 35, text: 'Building neural network...' },
+    { pct: 55, text: 'Generating particle field...' },
+    { pct: 72, text: 'Establishing connections...' },
+    { pct: 88, text: 'Applying visual effects...' },
+    { pct: 100, text: 'Ready.' },
+  ];
+
+  let idx = 0;
+  function next() {
+    if (idx >= stages.length) {
+      setTimeout(() => overlay.classList.add('hidden'), 400);
+      return;
+    }
+    const s = stages[idx];
+    fill.style.width = s.pct + '%';
+    if (status) status.textContent = s.text;
+    idx++;
+    setTimeout(next, 280 + Math.random() * 200);
+  }
+  setTimeout(next, 300);
+})();
+</script>
+
+<!-- CLICK SHOCKWAVE EFFECT -->
+<script>
+(function() {
+  document.addEventListener('click', (e) => {
+    const sw = document.createElement('div');
+    sw.className = 'shockwave';
+    sw.style.left = e.clientX + 'px';
+    sw.style.top = e.clientY + 'px';
+    document.body.appendChild(sw);
+    sw.addEventListener('animationend', () => sw.remove());
+  });
+})();
+</script>
+
+<!-- SCROLL TO TOP VISIBILITY -->
+<script>
+(function() {
+  const btn = document.getElementById('scroll-top');
+  if (!btn) return;
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  });
+})();
+</script>
+
+<!-- CUSTOM CURSOR + TRAIL SCRIPT -->
+<script>
+(function() {
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  if (!cursor || !ring) return;
+  if (window.innerWidth <= 768) return; // No custom cursor on mobile
+
+  let cx = 0, cy = 0, rx = 0, ry = 0;
+  let lastTrailX = 0, lastTrailY = 0;
+
+  // ── Trail particle pool ──
+  const TRAIL_COLORS = [
+    '#00d4ff', '#7c5af6', '#00e887', '#2563eb', '#ffb300', '#ff3d7a'
+  ];
+  const MAX_PARTICLES = 50;
+  const particles = [];
+
+  function spawnParticle(x, y) {
+    const p = document.createElement('div');
+    p.className = 'trail-particle';
+    const size = 3 + Math.random() * 5;
+    const color = TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)];
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.background = color;
+    p.style.boxShadow = `0 0 ${size * 2}px ${color}, 0 0 ${size * 4}px ${color}44`;
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    p.style.opacity = '0.8';
+    document.body.appendChild(p);
+
+    const born = performance.now();
+    const lifetime = 400 + Math.random() * 300;
+    const driftX = (Math.random() - 0.5) * 30;
+    const driftY = (Math.random() - 0.5) * 30 - 10;
+
+    particles.push({ el: p, born, lifetime, x, y, driftX, driftY, size });
+
+    // Keep pool bounded
+    while (particles.length > MAX_PARTICLES) {
+      const old = particles.shift();
+      if (old.el.parentNode) old.el.remove();
+    }
+  }
+
+  function updateParticles() {
+    const now = performance.now();
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      const age = now - p.born;
+      const progress = age / p.lifetime;
+
+      if (progress >= 1) {
+        if (p.el.parentNode) p.el.remove();
+        particles.splice(i, 1);
+        continue;
+      }
+
+      const ease = 1 - progress;
+      const scale = ease;
+      const opacity = ease * 0.8;
+      const px = p.x + p.driftX * progress;
+      const py = p.y + p.driftY * progress;
+
+      p.el.style.left = px + 'px';
+      p.el.style.top = py + 'px';
+      p.el.style.opacity = opacity;
+      p.el.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+  }
+
+  // ── Mouse tracking ──
+  document.addEventListener('mousemove', (e) => {
+    cx = e.clientX;
+    cy = e.clientY;
+
+    // Spawn trail particles with distance threshold
+    const dx = cx - lastTrailX;
+    const dy = cy - lastTrailY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist > 8) {
+      spawnParticle(cx, cy);
+      lastTrailX = cx;
+      lastTrailY = cy;
+    }
+  });
+
+  // ── Hover detection ──
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target.closest('a, button, .tag, .skill-tag, .tool-card, .cert-card, .keyword, .btn-primary, .btn-secondary, .nav-cta');
+    if (t) {
+      ring.style.width = '48px';
+      ring.style.height = '48px';
+      ring.style.borderColor = 'rgba(0,212,255,0.6)';
+      cursor.style.width = '6px';
+      cursor.style.height = '6px';
+    }
+  });
+  document.addEventListener('mouseout', (e) => {
+    const t = e.target.closest('a, button, .tag, .skill-tag, .tool-card, .cert-card, .keyword, .btn-primary, .btn-secondary, .nav-cta');
+    if (t) {
+      ring.style.width = '32px';
+      ring.style.height = '32px';
+      ring.style.borderColor = 'rgba(0,212,255,0.35)';
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+    }
+  });
+
+  // ── Animation loop ──
+  function tick() {
+    rx += (cx - rx) * 0.12;
+    ry += (cy - ry) * 0.12;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    updateParticles();
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  // Hide default cursor
+  document.body.style.cursor = 'none';
+  document.querySelectorAll('a,button').forEach(el => el.style.cursor = 'none');
+})();
+</script>
+
+<!-- RUNNING BOY CHASE BEHAVIOR -->
+<script>
+(function() {
+  const runner = document.getElementById('runner-pet');
+  const lottieContainer = document.getElementById('lottie-runner');
+  if (!runner || !lottieContainer || window.innerWidth <= 768) return;
+
+  // Load Lottie animation
+  const anim = lottie.loadAnimation({
+    container: lottieContainer,
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'running-boy.json'
+  });
+
+  let runnerX = window.innerWidth / 2;
+  let runnerY = window.innerHeight - 150;
+  let mouseX = runnerX;
+  let mouseY = runnerY;
+  let velX = 0, velY = 0;
+  let facingRight = true;
+  let state = 'running';
+  let idleTimer = performance.now();
+  const SPEED = 0.08;
+  const FRICTION = 0.88;
+  const STOP_DIST = 80;
+  const SLEEP_DELAY = 4000;
+
+  // Track mouse
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    idleTimer = performance.now();
+
+    // Wake up if sleeping
+    if (state === 'sleeping') {
+      state = 'idle';
+      runner.classList.remove('sleeping');
+      anim.play();
+    }
+  });
+
+  function updateRunner() {
+    const dx = mouseX - runnerX;
+    const dy = mouseY - runnerY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const now = performance.now();
+
+    if (dist > STOP_DIST) {
+      // Chase the cursor
+      velX += dx * SPEED * 0.04;
+      velY += dy * SPEED * 0.04;
+
+      // Flip direction
+      if (dx > 5 && !facingRight) {
+        facingRight = true;
+      } else if (dx < -5 && facingRight) {
+        facingRight = false;
+      }
+
+      if (state !== 'running') {
+        state = 'running';
+        runner.classList.remove('sleeping');
+        anim.setSpeed(1);
+        anim.play();
+      }
+    } else {
+      // Near cursor - slow down
+      velX *= 0.9;
+      velY *= 0.9;
+
+      if (state === 'running') {
+        state = 'idle';
+        anim.setSpeed(0.3);
+      }
+
+      // Sleep after inactivity
+      if (now - idleTimer > SLEEP_DELAY && state !== 'sleeping') {
+        state = 'sleeping';
+        runner.classList.add('sleeping');
+        anim.pause();
+      }
+    }
+
+    // Apply friction
+    velX *= FRICTION;
+    velY *= FRICTION;
+
+    // Update position
+    runnerX += velX;
+    runnerY += velY;
+
+    // Keep on screen
+    runnerX = Math.max(10, Math.min(window.innerWidth - 110, runnerX));
+    runnerY = Math.max(50, Math.min(window.innerHeight - 110, runnerY));
+
+    // Apply to DOM
+    runner.style.left = runnerX + 'px';
+    runner.style.top = runnerY + 'px';
+
+    // Flip based on direction
+    const scaleX = facingRight ? 1 : -1;
+    runner.style.transform = `scaleX(${scaleX})`;
+
+    requestAnimationFrame(updateRunner);
+  }
+
+  // Start after loader finishes
+  setTimeout(() => {
+    runner.style.left = runnerX + 'px';
+    runner.style.top = runnerY + 'px';
+    updateRunner();
+  }, 2500);
+})();
+</script>
+<!-- THREE.JS 3D PARTICLE WAVE BACKGROUND -->
+<script>
+(function() {
+  const canvas = document.getElementById('three-bg');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  // ── Renderer ──
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  // ── Scene & Camera ──
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x050a14, 0.012);
+  const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 500);
+  camera.position.set(0, 18, 40);
+  camera.lookAt(0, 0, 0);
+
+  // ── Mouse ──
+  const mouse = { x: 0, y: 0 };
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  });
+
+  // ── PARTICLE WAVE TERRAIN ──
+  const isMobile = window.innerWidth < 768;
+  const GRID = isMobile ? 60 : 120;
+  const SPACING = 1.0;
+  const HALF = (GRID * SPACING) / 2;
+  const totalPts = GRID * GRID;
+
+  const positions = new Float32Array(totalPts * 3);
+  const colors = new Float32Array(totalPts * 3);
+  const sizes = new Float32Array(totalPts);
+
+  // Color palette
+  const c1 = new THREE.Color('#00d4ff'); // cyan
+  const c2 = new THREE.Color('#7c5af6'); // violet
+  const c3 = new THREE.Color('#00e887'); // emerald
+  const c4 = new THREE.Color('#2563eb'); // blue
+
+  for (let i = 0; i < GRID; i++) {
+    for (let j = 0; j < GRID; j++) {
+      const idx = i * GRID + j;
+      positions[idx * 3]     = (j * SPACING) - HALF;
+      positions[idx * 3 + 1] = 0;
+      positions[idx * 3 + 2] = (i * SPACING) - HALF;
+      sizes[idx] = 0.12 + Math.random() * 0.08;
+
+      // Initial color gradient
+      const t = j / GRID;
+      const color = new THREE.Color();
+      if (t < 0.33) color.lerpColors(c1, c2, t / 0.33);
+      else if (t < 0.66) color.lerpColors(c2, c3, (t - 0.33) / 0.33);
+      else color.lerpColors(c3, c4, (t - 0.66) / 0.34);
+      colors[idx * 3]     = color.r;
+      colors[idx * 3 + 1] = color.g;
+      colors[idx * 3 + 2] = color.b;
+    }
+  }
+
+  const waveGeo = new THREE.BufferGeometry();
+  waveGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  waveGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  waveGeo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+  const waveMat = new THREE.PointsMaterial({
+    size: 0.15,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.7,
+    sizeAttenuation: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const wavePoints = new THREE.Points(waveGeo, waveMat);
+  scene.add(wavePoints);
+
+  // ── FLOATING SPARKLE PARTICLES ──
+  const sparkCount = isMobile ? 200 : 600;
+  const sparkGeo = new THREE.BufferGeometry();
+  const sparkPos = new Float32Array(sparkCount * 3);
+  const sparkVel = [];
+  for (let i = 0; i < sparkCount; i++) {
+    sparkPos[i * 3]     = (Math.random() - 0.5) * 100;
+    sparkPos[i * 3 + 1] = Math.random() * 40 - 5;
+    sparkPos[i * 3 + 2] = (Math.random() - 0.5) * 100;
+    sparkVel.push({
+      x: (Math.random() - 0.5) * 0.01,
+      y: 0.01 + Math.random() * 0.03,
+      z: (Math.random() - 0.5) * 0.01
+    });
+  }
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+  const sparkMat = new THREE.PointsMaterial({
+    color: 0x00d4ff,
+    size: 0.12,
+    transparent: true,
+    opacity: 0.5,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  scene.add(new THREE.Points(sparkGeo, sparkMat));
+
+  // ── AURORA LIGHT COLUMNS ──
+  const auroraGroup = new THREE.Group();
+  scene.add(auroraGroup);
+  const auroraColors = ['#00d4ff', '#7c5af6', '#00e887', '#ff3d7a', '#2563eb'];
+  const auroras = [];
+
+  for (let i = 0; i < 8; i++) {
+    const geo = new THREE.PlaneGeometry(0.8, 30);
+    const mat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(auroraColors[i % auroraColors.length]),
+      transparent: true,
+      opacity: 0.015,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    const angle = (i / 8) * Math.PI * 2;
+    const r = 15 + Math.random() * 20;
+    mesh.position.set(Math.cos(angle) * r, 8, Math.sin(angle) * r - 15);
+    mesh.rotation.y = angle + Math.PI / 2;
+    auroraGroup.add(mesh);
+    auroras.push({ mesh, phase: Math.random() * Math.PI * 2, baseOpacity: 0.012 + Math.random() * 0.012 });
+  }
+
+  // ── GLOWING ORB LIGHTS ──
+  const orbGeo = new THREE.SphereGeometry(1.5, 16, 16);
+  const orbData = [
+    { pos: [-20, 12, -30], color: '#00d4ff' },
+    { pos: [25, 8, -20], color: '#7c5af6' },
+    { pos: [0, 15, -40], color: '#00e887' },
+    { pos: [-15, 6, -15], color: '#2563eb' },
+    { pos: [18, 14, -35], color: '#ff3d7a' },
+  ];
+  const orbs = [];
+  orbData.forEach(({ pos, color }) => {
+    const mat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(color),
+      transparent: true,
+      opacity: 0.04,
+      blending: THREE.AdditiveBlending,
+    });
+    const mesh = new THREE.Mesh(orbGeo, mat);
+    mesh.position.set(...pos);
+    mesh.scale.setScalar(2 + Math.random() * 3);
+    scene.add(mesh);
+    orbs.push({ mesh, phase: Math.random() * Math.PI * 2 });
+  });
+
+  // ── Animation ──
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    // Camera parallax + scroll depth
+    const scrollY = window.scrollY || 0;
+    const scrollFactor = scrollY * 0.002;
+    camera.position.x += (mouse.x * 5 - camera.position.x) * 0.015;
+    camera.position.y = 18 + mouse.y * 3 + scrollFactor * 4;
+    camera.position.z = 40 + scrollFactor * 5;
+    camera.lookAt(0, -2 + scrollFactor, -10);
+
+    // ── Animate wave terrain ──
+    const posArr = waveGeo.attributes.position.array;
+    const colArr = waveGeo.attributes.color.array;
+
+    for (let i = 0; i < GRID; i++) {
+      for (let j = 0; j < GRID; j++) {
+        const idx = i * GRID + j;
+        const x = posArr[idx * 3];
+        const z = posArr[idx * 3 + 2];
+
+        // Multi-layered wave
+        const wave1 = Math.sin(x * 0.15 + t * 0.8) * 1.5;
+        const wave2 = Math.sin(z * 0.12 + t * 0.6) * 1.2;
+        const wave3 = Math.cos((x + z) * 0.08 + t * 1.2) * 0.8;
+        const wave4 = Math.sin(x * 0.3 + z * 0.2 + t * 1.5) * 0.4;
+
+        // Mouse ripple
+        const mx = mouse.x * HALF * 0.6;
+        const mz = mouse.y * HALF * 0.4;
+        const distToMouse = Math.sqrt((x - mx) ** 2 + (z - mz) ** 2);
+        const ripple = Math.sin(distToMouse * 0.5 - t * 3) * Math.max(0, 1.5 - distToMouse * 0.05);
+
+        posArr[idx * 3 + 1] = wave1 + wave2 + wave3 + wave4 + ripple;
+
+        // Dynamic colors based on height
+        const h = posArr[idx * 3 + 1];
+        const hNorm = (h + 4) / 8;
+        const color = new THREE.Color();
+        if (hNorm < 0.3) color.lerpColors(c4, c1, hNorm / 0.3);
+        else if (hNorm < 0.6) color.lerpColors(c1, c3, (hNorm - 0.3) / 0.3);
+        else color.lerpColors(c3, c2, (hNorm - 0.6) / 0.4);
+
+        colArr[idx * 3]     = color.r;
+        colArr[idx * 3 + 1] = color.g;
+        colArr[idx * 3 + 2] = color.b;
+      }
+    }
+    waveGeo.attributes.position.needsUpdate = true;
+    waveGeo.attributes.color.needsUpdate = true;
+
+    // ── Animate sparkles ──
+    const sArr = sparkGeo.attributes.position.array;
+    for (let i = 0; i < sparkCount; i++) {
+      sArr[i * 3]     += sparkVel[i].x;
+      sArr[i * 3 + 1] += sparkVel[i].y;
+      sArr[i * 3 + 2] += sparkVel[i].z;
+
+      // Reset if too high
+      if (sArr[i * 3 + 1] > 40) {
+        sArr[i * 3]     = (Math.random() - 0.5) * 100;
+        sArr[i * 3 + 1] = -5;
+        sArr[i * 3 + 2] = (Math.random() - 0.5) * 100;
+      }
+    }
+    sparkGeo.attributes.position.needsUpdate = true;
+
+    // ── Animate aurora columns ──
+    auroras.forEach((a) => {
+      a.mesh.material.opacity = a.baseOpacity + Math.sin(t * 0.5 + a.phase) * a.baseOpacity * 0.8;
+      a.mesh.scale.x = 1 + Math.sin(t * 0.3 + a.phase) * 0.4;
+      a.mesh.position.y = 8 + Math.sin(t * 0.2 + a.phase) * 3;
+    });
+
+    // ── Animate orbs ──
+    orbs.forEach((orb) => {
+      orb.mesh.scale.setScalar(2.5 + Math.sin(t * 0.25 + orb.phase) * 1);
+      orb.mesh.material.opacity = 0.03 + Math.sin(t * 0.35 + orb.phase) * 0.015;
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // ── Resize ──
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+</script>
+</body>
+</html>

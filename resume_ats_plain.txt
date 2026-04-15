@@ -1,0 +1,174 @@
+================================================================================
+JINESH PATIL
+QA Automation Engineer × Power BI / Data Analytics Specialist
+================================================================================
+📧 your@email.com  |  📞 +91-XXXXXXXXXX  |  📍 [City, India / Remote]
+🔗 linkedin.com/in/yourhandle  |  🗂️ github.com/yourusername
+================================================================================
+
+PROFESSIONAL SUMMARY
+────────────────────
+Results-driven QA Automation Engineer and Data Analytics Specialist with
+hands-on expertise in building scalable end-to-end test automation frameworks
+(Playwright, Python, Selenium, Cypress) and delivering actionable Power BI
+dashboards with advanced DAX and star schema data modeling. Microsoft PL-300
+Certified Power BI Developer skilled in CI/CD pipeline integration (GitHub
+Actions, Jenkins), REST API testing, BDD with Cucumber/Gherkin, and cloud-based
+ETL workflows on Azure (ADF, Synapse). Proven ability to shift quality left,
+accelerate release velocity by 60%+, and transform raw data into KPI-driven
+business intelligence that directly impacts executive decision-making.
+
+
+CORE COMPETENCIES
+─────────────────
+QA Automation:   Playwright · Selenium WebDriver · Cypress · PyTest · TestNG
+                 BDD/Cucumber · Gherkin · Page Object Model · REST API Testing
+                 Postman · Schema Validation · JMeter · Shift-Left Testing
+                 Test Data Management · Self-Healing Tests · AI in QA · OWASP
+
+Data / BI:       Power BI Desktop · Power BI Service · DAX Optimization
+                 Power Query (M Language) · Star Schema · Data Modeling
+                 ETL Design · Azure ADF · Azure Synapse · SQL / T-SQL
+                 Row-Level Security · KPI Design · Real-Time Analytics
+                 Data Governance · Dashboard Storytelling · DirectQuery
+
+DevOps / Cloud:  GitHub Actions · Jenkins · Docker · Kubernetes · Git
+                 Azure Cloud · AWS Basics · Pipeline Automation
+                 Test Containerization · CI/CD Integration
+
+Methodology:     Agile/Scrum · Test Pyramid Design · TDD · BDD
+                 Data-Driven Testing · Risk-Based Testing · JIRA
+
+Certification:   ✅ Microsoft PL-300 (Power BI Data Analyst Associate)
+
+
+PROFESSIONAL EXPERIENCE
+───────────────────────
+QA Automation Engineer & BI Specialist                        2022 — Present
+[Your Company Name] · [City / Remote]
+
+  ▸ Architected a scalable E2E test automation framework using Playwright +
+    Python with Page Object Model design, reducing manual regression cycle
+    time by ~60% and enabling full CI/CD test integration.
+
+  ▸ Built a comprehensive REST API testing layer using Postman and PyTest,
+    achieving 95%+ API coverage across critical microservices and catching
+    integration defects before UAT stage.
+
+  ▸ Integrated automated test suites into GitHub Actions CI/CD pipelines with
+    parallel test execution, cutting pipeline feedback time from 45 minutes
+    to under 12 minutes — directly accelerating sprint delivery velocity.
+
+  ▸ Implemented shift-left testing strategies by embedding QA checkpoints in
+    sprint planning and PR review phases, reducing production bug escape rate
+    by 35% over two consecutive release cycles.
+
+  ▸ Designed BDD test scenarios using Cucumber/Gherkin in collaboration with
+    product owners, bridging business requirements to technical test coverage.
+
+  ▸ Established test data management practices with synthetic data factories,
+    eliminating test environment conflicts and reducing flaky test rate by 40%.
+
+  ▸ Conducted JMeter performance testing on high-traffic flows, identifying
+    bottlenecks that when resolved improved response time by 28% under peak load.
+
+  ▸ Designed and delivered executive-grade Power BI dashboards tracking [X]
+    KPIs across [department], reducing report delivery time from 3 days to
+    real-time self-service access.
+
+  ▸ Optimized complex DAX measures including time intelligence functions
+    (SAMEPERIODLASTYEAR, DATEADD) and CALCULATE expressions, improving report
+    render performance by ~40% on datasets with 10M+ rows.
+
+  ▸ Engineered star schema data models connecting [X] fact and [Y] dimension
+    tables ensuring sub-second query response times and scalable architecture.
+
+  ▸ Built Azure Data Factory pipelines to ingest and transform data from [X]
+    source systems into a centralized data lake, reducing manual data
+    preparation effort by 70%.
+
+  ▸ Implemented Row-Level Security (RLS) and workspace governance controls in
+    Power BI Service across [X] user roles ensuring data access compliance.
+
+  ▸ Applied PL-300 certification knowledge in production: deployment pipelines,
+    sensitivity labeling, data lineage, and incremental refresh strategy.
+
+
+Manual QA Engineer / Junior Automation                        2021 — 2022
+[Previous Company] · [City]
+
+  ▸ Performed manual exploratory and regression testing across [X] features,
+    documenting [X] defects and achieving [X]% test coverage pre-release.
+
+  ▸ Authored test plans, test cases, and defect reports following Agile sprint
+    ceremonies with JIRA-based defect lifecycle tracking.
+
+  ▸ Developed SQL queries for backend data validation and ETL output
+    verification, ensuring data integrity across transformation layers.
+
+  ▸ Initiated transition to automation: introduced Python-based test scripts and
+    initial Playwright setup as foundation for the automated framework built
+    in subsequent role.
+
+
+EDUCATION
+─────────
+[Degree Name]                                                 [Year]
+[University Name] · [City]
+[Relevant coursework: Data Structures, Databases, Software Engineering]
+
+
+CERTIFICATIONS
+──────────────
+  ✅ Microsoft Certified: Power BI Data Analyst Associate (PL-300) — [Year]
+  🎯 Microsoft Azure Data Fundamentals (DP-900)              — Q3 2026 [Planned]
+  🎯 Microsoft Azure Fundamentals (AZ-900)                   — Q3 2026 [Planned]
+  📌 ISTQB Foundation Level                                  — Mid 2026 [Planned]
+  📌 Microsoft Fabric Analytics Engineer (DP-600)            — Late 2026 [Planned]
+
+
+TOOLS & TECHNOLOGIES
+─────────────────────
+Testing:    Playwright, Selenium WebDriver, Cypress, PyTest, TestNG
+            Postman, REST API, Swagger, JMeter, OWASP ZAP, Allure Reports
+Language:   Python, JavaScript/TypeScript, SQL, M (Power Query)
+CI/CD:      GitHub Actions, Jenkins, Git, Docker, Kubernetes
+Cloud:      Azure (ADF, Synapse, Blob Storage), AWS Basics
+BI Tools:   Power BI Desktop/Service, DAX, Power Query, Excel (Power Pivot)
+Data Mgmt:  Star Schema, ETL/ELT, Data Warehousing, Data Governance
+Methodology:Agile/Scrum, BDD/TDD, Shift-Left Testing, Test Pyramid, JIRA
+
+
+ATS KEYWORDS (embed across resume, LinkedIn, cover letters)
+──────────────────────────────────────────────────────────
+QA: Test Automation Engineer | SDET | Playwright Automation | Selenium WebDriver
+    Cypress | PyTest | TestNG | BDD | Cucumber | Gherkin | Page Object Model
+    API Testing | REST API | Postman | JMeter | Performance Testing | Load Testing
+    Shift-Left Testing | CI/CD | GitHub Actions | Jenkins | Docker | Kubernetes
+    Test Data Management | Self-Healing Tests | AI-Powered Testing | OWASP
+    Security Testing | Regression Testing | UAT | Agile QA | Scrum | JIRA
+
+BI: Power BI Developer | Power BI Analyst | DAX | DAX Optimization | Power Query
+    M Language | Star Schema | Data Modeling | Data Warehousing | ETL | ELT
+    Azure Data Factory | ADF | Azure Synapse | SQL | T-SQL | Data Pipeline
+    KPI Dashboard | Executive Dashboard | Business Intelligence | Data Storytelling
+    PL-300 | Microsoft Certified | Row-Level Security | RLS | Data Governance
+    Real-Time Analytics | DirectQuery | Composite Model | Incremental Refresh
+
+
+LINKEDIN HEADLINE
+─────────────────
+QA Automation Engineer | Power BI Specialist | Playwright · Python · DAX · Azure | PL-300 Certified
+
+OPEN TO:
+  → QA Automation Engineer
+  → SDET (Software Dev in Test)
+  → Power BI Developer
+  → Data Analyst
+  → Analytics Engineer
+  → DataOps Engineer
+
+
+================================================================================
+Generated: April 2026 | Profile v2.0 | 2026 Hiring-Ready
+================================================================================
