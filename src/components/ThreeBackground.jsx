@@ -74,7 +74,7 @@ const ThreeBackground = () => {
       height: '100%',
       zIndex: -1,
       pointerEvents: 'none',
-      background: 'radial-gradient(circle at center, #0a0a14 0%, #050508 100%)'
+      background: 'radial-gradient(circle at center, rgba(14,165,233,0.12) 0%, transparent 35%), radial-gradient(circle at top right, rgba(139,92,246,0.1) 0%, transparent 40%)'
     }}>
       <Canvas camera={{ position: [0, 0, 20], fov: 60 }}>
         <ambientLight intensity={0.5} />
